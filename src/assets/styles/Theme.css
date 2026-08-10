@@ -1,0 +1,57 @@
+:root {
+  /* Color Palette - Light Theme */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #edf2f7;
+  
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-muted: #a0aec0;
+  
+  --border-color: #e2e8f0;
+  --accent-color: #3182ce;
+  --accent-hover: #2b6cb0;
+  --accent-light: #ebf8ff;
+  
+  --card-bg: #ffffff;
+  --card-active: #ebf8ff;
+  --danger-color: #e53e3e;
+  --danger-hover: #c53030;
+  
+  /* Layout Dimensions */
+  --navbar-height: 60px;
+  --sidebar-width: 240px;
+  --notelist-width: 300px;
+  
+  /* Border Radius & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+[data-theme='dark'] {
+  /* Color Palette - Dark Theme */
+  --bg-primary: #1a202c;
+  --bg-secondary: #141923;
+  --bg-tertiary: #2d3748;
+  
+  --text-primary: #f7fafc;
+  --text-secondary: #cbd5e0;
+  --text-muted: #718096;
+  
+  --border-color: #2d3748;
+  --accent-color: #63b3ed;
+  --accent-hover: #4299e1;
+  --accent-light: #2a4365;
+  
+  --card-bg: #2d3748;
+  --card-active: #2a4365;
+  --danger-color: #fc8181;
+  --danger-hover: #f56565;
+}

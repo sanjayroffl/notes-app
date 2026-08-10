@@ -1,0 +1,65 @@
+/* Tablet Breakpoint (Under 768px) */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar {
+    width: 100% !important;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px;
+  }
+
+  .sidebar-section {
+    min-width: 150px;
+  }
+
+  .notes-list-section {
+    width: 100% !important;
+    max-height: 250px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .editor-section {
+    height: 100%;
+    min-height: 350px;
+  }
+
+  .search-bar input {
+    width: 180px !important;
+  }
+}
+
+/* Mobile Breakpoint (Under 480px) */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 8px 12px;
+  }
+
+  .navbar-brand h1 {
+    font-size: 16px;
+  }
+
+  .search-bar input {
+    width: 120px !important;
+    font-size: 12px;
+  }
+
+  .sidebar {
+    display: none; /* Hide sidebar list on micro mobile screens to preserve height */
+  }
+
+  .note-editor {
+    padding: 12px;
+  }
+
+  .editor-title {
+    font-size: 20px;
+  }
+}

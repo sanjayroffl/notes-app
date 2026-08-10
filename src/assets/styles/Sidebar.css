@@ -1,0 +1,62 @@
+.sidebar {
+  width: 220px;
+  padding: 16px;
+  border-right: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.btn-create {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sidebar-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.folder-list {
+  list-style: none;
+}
+
+.folder-list li {
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.folder-list li.active, .folder-list li:hover {
+  background-color: var(--bg-secondary);
+  color: var(--accent-color);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-chip {
+  font-size: 12px;
+  padding: 4px 8px;
+  background-color: var(--bg-secondary);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.tag-chip.active {
+  background-color: var(--accent-color);
+  color: white;
+}
