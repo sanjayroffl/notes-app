@@ -1,12 +1,13 @@
 // src/components/Sidebar.jsx
 import React from 'react';
-import { useNotes } from '../context/NotesContext';
+import { useNotes } from '../hooks/useNotes';
+import TagList from './TagList';
 
 export default function Sidebar() {
   const { folders = [], activeFolder, setActiveFolder, addNote } = useNotes() || {};
 
   return (
-    <aside className="glass-panel" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+    <aside className="glass-panel" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '20px', overflowY: 'auto' }}>
       <button className="btn-primary" onClick={addNote} style={{ width: '100%', padding: '12px' }}>
         ✨ New Note
       </button>
@@ -16,7 +17,6 @@ export default function Sidebar() {
           Folders
         </span>
 
-        {/* Updated with optional chaining so it won't crash if folders is undefined */}
         {(folders || []).map((folder) => {
           const isActive = activeFolder === folder;
           return (
@@ -39,11 +39,18 @@ export default function Sidebar() {
                 boxShadow: isActive ? '0 4px 20px rgba(99, 102, 241, 0.2)' : 'none',
               }}
             >
-              <span>{folder === 'General' ? '📂' : folder === 'Work' ? '💼' : folder === 'Personal' ? '👤' : '💡'}</span>
+              <span>{folder === 'All' ? '📑' : folder === 'General' ? '📂' : folder === 'Work' ? '💼' : folder === 'Personal' ? '👤' : '💡'}</span>
               <span>{folder}</span>
             </div>
           );
         })}
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <span style={{ fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-muted)', letterSpacing: '1px', textTransform: 'uppercase' }}>
+          Tags
+        </span>
+        <TagList />
       </div>
     </aside>
   );

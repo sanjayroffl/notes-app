@@ -1,6 +1,11 @@
 export const exportToPdf = (note) => {
+  if (!note) return;
   const printWindow = window.open('', '_blank');
   if (!printWindow) return;
+
+  const updatedAtStr = note.updatedAt && !isNaN(new Date(note.updatedAt).getTime())
+    ? new Date(note.updatedAt).toLocaleString()
+    : 'N/A';
 
   const htmlContent = `
     <!DOCTYPE html>
@@ -34,7 +39,7 @@ export const exportToPdf = (note) => {
         <h1>${note.title || 'Untitled Note'}</h1>
         <div class="meta">
           <strong>Folder:</strong> ${note.folder || 'General'} | 
-          <strong>Last Updated:</strong> ${new Date(note.updatedAt).toLocaleString()}
+          <strong>Last Updated:</strong> ${updatedAtStr}
           ${note.tags && note.tags.length > 0 ? `<br><strong>Tags:</strong> ${note.tags.join(', ')}` : ''}
         </div>
         <div class="content">${note.content || ''}</div>

@@ -1,8 +1,8 @@
 import React from 'react';
-import { useNotes } from '../context/NotesContext';
+import { useNotes } from '../hooks/useNotes';
 
 export default function SearchBar() {
-  const { searchQuery, setSearchQuery } = useNotes();
+  const { searchQuery = '', setSearchQuery } = useNotes() || {};
 
   return (
     <div className="search-bar">
@@ -10,7 +10,7 @@ export default function SearchBar() {
         type="text"
         placeholder="Search title or content..."
         value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
+        onChange={(e) => setSearchQuery && setSearchQuery(e.target.value)}
       />
     </div>
   );

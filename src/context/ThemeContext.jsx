@@ -1,9 +1,8 @@
-import React, { createContext, useContext, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { ThemeContext } from './themeContext';
 
-const ThemeContext = createContext();
-
-export const ThemeProvider = ({ children }) => {
+export function ThemeProvider({ children }) {
   const [theme, setTheme] = useLocalStorage('app-theme', 'light');
 
   useEffect(() => {
@@ -19,6 +18,4 @@ export const ThemeProvider = ({ children }) => {
       {children}
     </ThemeContext.Provider>
   );
-};
-
-export const useTheme = () => useContext(ThemeContext);
+}

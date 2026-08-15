@@ -1,7 +1,7 @@
 export const authService = {
   login: async (email, password) => {
     // Mock API delay
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, 300));
     if (email && password) {
       const user = { id: 'usr_123', email, name: email.split('@')[0] };
       localStorage.setItem('app-user', JSON.stringify(user));
@@ -11,10 +11,13 @@ export const authService = {
   },
 
   register: async (name, email, password) => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    const user = { id: 'usr_' + Date.now(), email, name };
-    localStorage.setItem('app-user', JSON.stringify(user));
-    return user;
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    if (email && password) {
+      const user = { id: 'usr_' + Date.now(), email, name: name || email.split('@')[0] };
+      localStorage.setItem('app-user', JSON.stringify(user));
+      return user;
+    }
+    throw new Error('Please provide email and password');
   },
 
   logout: async () => {
@@ -22,7 +25,11 @@ export const authService = {
   },
 
   getCurrentUser: () => {
-    const user = localStorage.getItem('app-user');
-    return user ? JSON.parse(user) : null;
+    try {
+      const user = localStorage.getItem('app-user');
+      return user ? JSON.parse(user) : null;
+    } catch {
+      return null;
+    }
   }
 };
