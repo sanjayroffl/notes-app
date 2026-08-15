@@ -1,7 +1,7 @@
 // src/components/Navbar.jsx
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import SearchBar from './SearchBar';
+import SearchBar from './Searchbar';
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 
