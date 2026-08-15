@@ -1,4 +1,4 @@
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from './useTheme';
 
 export function useDarkMode() {
   const { theme, toggleTheme } = useTheme();

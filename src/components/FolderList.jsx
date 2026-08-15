@@ -1,18 +1,26 @@
 import React from 'react';
-import { useNotes } from '../context/NotesContext';
-
-const FOLDERS = ['All', 'General', 'Work', 'Personal', 'Ideas'];
+import { useNotes } from '../hooks/useNotes';
+import { DEFAULT_FOLDERS } from '../utils/constants';
 
 export default function FolderList() {
-  const { selectedFolder, setSelectedFolder } = useNotes();
+  const {
+    folders = DEFAULT_FOLDERS,
+    activeFolder,
+    selectedFolder,
+    setActiveFolder,
+    setSelectedFolder
+  } = useNotes() || {};
+
+  const currentFolder = activeFolder || selectedFolder || 'All';
+  const handleSelect = setSelectedFolder || setActiveFolder;
 
   return (
     <ul className="folder-list">
-      {FOLDERS.map((folder) => (
+      {(folders || DEFAULT_FOLDERS).map((folder) => (
         <li
           key={folder}
-          className={selectedFolder === folder ? 'active' : ''}
-          onClick={() => setSelectedFolder(folder)}
+          className={currentFolder === folder ? 'active' : ''}
+          onClick={() => handleSelect && handleSelect(folder)}
         >
           📂 {folder}
         </li>

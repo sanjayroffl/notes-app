@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -20,18 +20,18 @@ export default function Login() {
   };
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '80vh' }}>
-      <div className="auth-card" style={{ width: '320px', padding: '24px', border: '1px solid var(--border-color)', borderRadius: '8px' }}>
-        <h2>Sign In</h2>
-        {error && <p style={{ color: 'red', fontSize: '12px' }}>{error}</p>}
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '16px' }}>
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '70vh', padding: '16px' }}>
+      <div className="glass-panel" style={{ width: '100%', maxWidth: '380px', padding: '32px' }}>
+        <h2 style={{ marginBottom: '8px', fontSize: '1.5rem' }}>Sign In</h2>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '20px' }}>Welcome back to NotesGlass</p>
+        {error && <p style={{ color: '#ef4444', fontSize: '13px', marginBottom: '14px' }}>{error}</p>}
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <input
             type="email"
             placeholder="Email address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={{ padding: '8px' }}
           />
           <input
             type="password"
@@ -39,12 +39,11 @@ export default function Login() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={{ padding: '8px' }}
           />
-          <button type="submit" className="btn-primary">Log In</button>
+          <button type="submit" className="btn-primary" style={{ marginTop: '8px' }}>Log In</button>
         </form>
-        <p style={{ marginTop: '16px', fontSize: '14px' }}>
-          Don't have an account? <Link to="/register">Register</Link>
+        <p style={{ marginTop: '20px', fontSize: '14px', color: 'var(--text-secondary)', textAlign: 'center' }}>
+          Don't have an account? <Link to="/register" style={{ color: 'var(--accent-primary, #6366f1)', textDecoration: 'none', fontWeight: '600' }}>Register</Link>
         </p>
       </div>
     </div>

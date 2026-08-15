@@ -1,7 +1,7 @@
 /* Import design tokens, variables, global styles, and responsive breakpoints */
-@import './assets/styles/theme.css';
+@import './assets/styles/Theme.css';
 @import './assets/styles/App.css';
-@import './assets/styles/responsive.css';
+@import './assets/styles/Responsive.css';
 
 /* Core Typography & Base Modern Resets */
 :root {
