@@ -14,6 +14,7 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import './assets/styles/App.css';
+import './App.css';
 
 export default function App() {
   return (
